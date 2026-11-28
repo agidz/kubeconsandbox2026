@@ -18,7 +18,7 @@ A typical 1–2k-token agent prompt takes roughly 1.5–3 seconds to begin strea
 
 Bootstrap rounds the weight size up to GiB. It estimates BF16 key/value storage as layers × KV heads × head dimension × two tensors × two bytes × configured tokens × 1.25. The allocation rounds up to at least 1 GiB. Raw per-token KV state is about 28 KB for Qwen2.5-1.5B and 144 KB for Qwen3-4B, or about 0.23 and 1.12 GiB at 8k tokens.
 
-The chart requests weights plus KV allocation plus overhead. Runtime overhead is 3 GiB plus one eighth of the weight size. Add 2 GiB to get the memory limit. The chart divides eight OpenMP threads across replicas without pinning cores. Each replica loads the entire model, so replicas raise concurrency and memory consumption while sharing the CPU.
+The chart requests weights plus KV allocation plus overhead. Runtime overhead is 3 GiB plus one eighth of the weight size, rounded down. The memory limit adds 4 GiB to accommodate CPU warmup before vLLM allocates the KV cache. The default 1.5B model requests 7 GiB and has an 11 GiB limit. The chart divides eight OpenMP threads across replicas without pinning cores. Each replica loads the entire model, so replicas raise concurrency and memory consumption while sharing the CPU.
 
 | Docker/WSL RAM | Approximate inference budget | Example |
 |---:|---:|---|

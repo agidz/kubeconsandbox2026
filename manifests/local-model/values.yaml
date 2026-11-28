@@ -12,4 +12,5 @@ vllm:
   maxModelLen: 8192
   kvCacheGiB: 1
   overheadGiB: 3
-  headroomGiB: 2
+  # CPU warmup peaks before vLLM allocates the KV cache.
+  headroomGiB: 4

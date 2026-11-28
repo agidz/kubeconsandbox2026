@@ -40,7 +40,7 @@ Send a few messages in the same agent conversation. Open the local model row of 
 
 ## Lab 11.4 — Change the model and compare its footprint
 
-Set `VLLM_MODEL=Qwen/Qwen2.5-0.5B-Instruct` in `config.env`. Rerun bootstrap and use `scripts/lab.sh model` to check the name. Compare speed and memory against the default. The sizing logic uses repository file sizes and the model configuration to estimate weights and KV cache. See [measured model sizes](../model-sizing.md).
+Set `VLLM_MODEL=Qwen/Qwen2.5-0.5B-Instruct` in `config.env`. Rerun bootstrap and use `scripts/lab.sh model` to check the name. Compare speed and memory against the default. The sizing logic uses repository file sizes and the model configuration to estimate weights and KV cache. The pod's memory limit includes headroom for CPU warmup. See [measured model sizes](../model-sizing.md).
 
 ## Lab 11.5 — Add a replica
 
