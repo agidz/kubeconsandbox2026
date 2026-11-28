@@ -4,6 +4,30 @@ OAuth Token Exchange (RFC 8693) lets Keycloak issue an MCP access token carrying
 
 The kagent UI gets the user's access token from the gateway. The RemoteMCPServer passes that token to the delegation proxy. The proxy proves its own identity to Keycloak using its SPIRE JWT-SVID, then calls Agent Router with the exchanged token. kagent 1.0.1 cannot attach a separate actor JWT to the passed-through token, so the committed MCP server configuration names the agent for this hop. NetworkPolicy restricts who can reach the proxy.
 
+## How consent becomes a delegated token
+
+```mermaid
+sequenceDiagram
+    actor A as Alice
+    participant K as Keycloak
+    participant G as kagent and RemoteMCPServer
+    participant P as Delegation proxy
+    participant R as Agent Router
+    A->>K: Sign in and consent to mcp-agent
+    K-->>A: User access token includes may_act
+    A->>G: Ask the agent to use a tool
+    G->>P: Pass Alice's user access token
+    Note over P: MCP server configuration selects mcp-agent
+    P->>K: Exchange user token with proxy JWT-SVID as client assertion
+    alt Consent and client authentication pass
+        K-->>P: MCP token with Alice in sub and mcp-agent in act
+        P->>R: Call tool with delegated MCP token
+        Note over R: Apply agent allowlist and check user rights via AuthZEN
+    else Consent or client authentication fails
+        K-->>P: Reject exchange
+    end
+```
+
 ## Lab 10.1 — Read the subject and actor claims
 
 ```bash

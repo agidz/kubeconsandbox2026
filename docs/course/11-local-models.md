@@ -4,6 +4,18 @@ Bootstrap resolves a Hugging Face model revision, verifies the downloaded files,
 
 Agent Router validates the actor JWT and forwards to an InferencePool. llm-d's endpoint picker scores replicas by load and cache information. Prefill reads input tokens before generation. Decode produces the output tokens. Cached key/value state lets a replica avoid repeating prefill for shared prefixes.
 
+## Weight distribution and live inference
+
+```mermaid
+flowchart TD
+    HF["Pinned Hugging Face revision"] -->|Download and verify during bootstrap| ORAS["Package weights as an OCI image with ORAS"]
+    ORAS --> Harbor["Private Harbor models project"]
+    Harbor -->|Read-only Kubernetes image volume| VLLM["Selected vLLM replica"]
+    Actor["Agent runtime via egress gateway"] -->|Inference with actor JWT| Router["Agent Router"]
+    Router -->|Route through InferencePool| VLLM
+    Picker["llm-d endpoint picker"] -.->|Score replicas by load and cache| Router
+```
+
 ## Lab 11.1 — Locate the artifact and mount
 
 ```bash

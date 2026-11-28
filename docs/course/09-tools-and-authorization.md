@@ -2,6 +2,22 @@
 
 The demo MCP server exposes tools through Agent Router. Protected-resource metadata tells a client where to get a token. Agent Router validates that token for the resource and enforces tool rules. With AuthZEN enabled, a policy enforcement service asks Keycloak about each tool call. In token mode, authorization is based on the claims already minted into the token. The backend receives request identity headers rather than the original caller credential.
 
+## Where an MCP tool call can be denied
+
+```mermaid
+flowchart TD
+    Client["MCP client calls a tool"] --> Token{"Agent Router accepts access token?"}
+    Token -->|Missing token| Challenge["401 with protected-resource metadata"]
+    Token -->|Invalid token or audience| Reject["Reject request"]
+    Token -->|Valid token| Mode{"Authorization mode"}
+    Mode -->|Token mode| Claims["Evaluate token claims"]
+    Mode -->|AuthZEN mode| PEP["PEP asks Keycloak for a live decision"]
+    Claims --> Decision{"Tool permitted?"}
+    PEP --> Decision
+    Decision -->|No| Forbidden["403 Forbidden"]
+    Decision -->|Yes| Backend["MCP server receives identity headers"]
+```
+
 ## Lab 9.1 — Discover authentication
 
 ```bash

@@ -2,6 +2,19 @@
 
 Counters and histograms show patterns across requests. Traces show which components handled a particular request and how long each operation took. Services propagate a trace ID and parent span ID and send OTLP to the OpenTelemetry Collector. Jaeger stores traces, Prometheus receives metrics, and Grafana presents both. Consistent OpenTelemetry attribute names make records from different services comparable.
 
+## Where to find a request in telemetry
+
+```mermaid
+flowchart TD
+    Runtime["Agent runtime span"] -->|OTLP with a shared trace ID| Collector["OpenTelemetry Collector"]
+    Router["Agent Router span"] -->|OTLP with the same trace ID| Collector
+    Collector -->|Traces| Jaeger["Jaeger joins spans"]
+    Collector -->|Metrics| Prometheus["Prometheus"]
+    Targets["Scrape targets such as vLLM"] -->|Metrics scrape| Prometheus
+    Jaeger --> Grafana["Grafana"]
+    Prometheus --> Grafana
+```
+
 ## Lab 5.1 — Generate inference traffic
 
 ```bash

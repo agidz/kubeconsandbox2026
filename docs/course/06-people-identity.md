@@ -2,6 +2,26 @@
 
 Keycloak's sandbox realm defines users, groups, clients, and scopes. An OpenID Connect client uses an ID token to establish the human session. A resource server uses an access token after checking the signature, issuer, expiration, and intended audience. The Inspector runs in a browser, where a client secret would be available to users. Instead, code flow with PKCE binds the exchange to the client that started it.
 
+## Browser login with PKCE
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant C as OIDC client
+    participant K as Keycloak
+    participant R as Resource server
+    B->>C: Open client
+    C->>B: Redirect with PKCE challenge
+    B->>K: Sign in to the sandbox realm
+    K-->>B: Redirect with authorization code
+    B->>C: Deliver authorization code
+    C->>K: Exchange code with PKCE verifier
+    K-->>C: Return ID token and access token
+    Note over C: ID token establishes client session
+    C->>R: Call API with access token
+    Note over R: Check signature, issuer, expiry, and audience
+```
+
 ## Lab 6.1 — Inspect access-token claims
 
 ```bash

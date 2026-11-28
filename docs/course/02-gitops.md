@@ -8,6 +8,22 @@ Git records which platform settings and agent policies should be live. Argo CD c
 
 Local HEAD is mirrored into Gitea unless `REPO_URL` points to another repository. Harbor serves the charts that Argo installs and proxies the upstream container registries. `versions.yaml` fixes the artifact versions for both bootstrap and Argo.
 
+### How a commit reaches the cluster
+
+```mermaid
+flowchart TD
+    Commit["Committed HEAD"] --> Mirror["Private Gitea mirror"]
+    Mirror --> Git["Git source selected by bootstrap"]
+    Remote["Remote repository when REPO_URL is set"] --> Git
+    Git --> Root["Root Helm chart and install inputs"]
+    Root --> Apps["Argo CD component Applications"]
+    Git --> Apps
+    Harbor["Pinned Helm charts in Harbor"] --> Apps
+    Apps --> Waves["Sync waves apply prerequisites before dependents"]
+    Waves --> Cluster["Live cluster resources"]
+    Cluster -.->|Compare live and desired state| Apps
+```
+
 ## Lab 2.1 — Inspect an Application
 
 Sign into the Argo CD UI as admin. Find `root` and its children. Inspect the kagent Application's chart and manifest sources. Compare the sync-wave annotations for Keycloak and kagent.

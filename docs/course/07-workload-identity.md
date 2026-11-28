@@ -2,6 +2,18 @@
 
 SPIRE attests where a workload is running and issues an SVID for its registered identity. In this sandbox the SPIFFE path includes the Kubernetes namespace and ServiceAccount. X.509-SVIDs support certificate authentication. JWT-SVIDs have an audience for the service that consumes them. A workload can exchange its short-lived JWT-SVID for scoped credentials without handling a password.
 
+## Which issuer vouches for the workload
+
+```mermaid
+flowchart TD
+    SA["Pod namespace and ServiceAccount"] --> SPIRE["SPIRE sandbox.local"]
+    SPIRE -->|X.509-SVID via CSI| TLS["Workload certificate authentication"]
+    SPIRE -->|JWT-SVID audience openbao| Bao["OpenBao binds subject to a policy"]
+    SPIRE -->|JWT-SVID client assertion| Keycloak["Keycloak authenticates proxy or PEP"]
+    Substrate["Agent Substrate cluster.local"] --> PodCert["Pod certificates for runtime services"]
+    IDP["Substrate IdP"] -->|Actor JWT audience agent-router| Router["Agent Router authenticates inference"]
+```
+
 ## Lab 7.1 — Obtain an SVID
 
 ```bash

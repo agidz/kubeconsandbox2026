@@ -6,6 +6,21 @@ Follow [ADR-015](../adr/015-workload-identity-for-secrets.md) when providing cre
 
 OpenBao storage starts sealed. The sandbox mounts the static key through a Secret so restarts can proceed without an operator, which puts the key under the same administrative boundary as the data. Bootstrap uses root credentials to initialize the service, revokes them, and uses a 15-minute `sandbox-operator` token for subsequent work. The Kubernetes auth backend validates ServiceAccount tokens and assigns policies.
 
+## Certificate trust and secret delivery
+
+```mermaid
+flowchart TD
+    Root["Sandbox root CA"] --> CM["cert-manager sandbox-ca"]
+    CM --> TLS["Gateway wildcard certificate"]
+    Root --> PKI["OpenBao PKI"]
+    PKI --> CA["SPIRE intermediate CA"]
+    CA --> SVID["Workload X.509-SVID"]
+    Workload["Runtime client with workload identity"] -->|Authenticate for scoped access| KV["OpenBao KV"]
+    ESO["External Secrets Operator"] -->|Read allowed entries| KV
+    ESO -->|Write consumer credential| Secret["Kubernetes Secret"]
+    Secret --> Grafana["Grafana admin credential"]
+```
+
 ## Lab 3.1 — Inspect the certificate chain
 
 ```bash

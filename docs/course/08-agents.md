@@ -2,6 +2,19 @@
 
 kagent describes agents and their models. Agent Substrate runs the agent process in a gVisor sandbox and tracks each session as an actor. Substrate snapshots idle actors so the worker can serve other sessions, then restores the snapshot when a new message arrives. Network and identity controls still apply when a runtime resumes.
 
+## Actor lifecycle and inference boundary
+
+```mermaid
+flowchart TD
+    Config["kagent agent and ModelConfig"] --> Actor["Active gVisor actor"]
+    Actor -->|Idle| Snapshot["Substrate saves actor snapshot"]
+    Snapshot -->|New message resumes session| Actor
+    Actor -->|Inference request| Egress["Substrate egress gateway"]
+    Egress -->|Short-lived actor JWT| Router{"Agent Router validates actor JWT"}
+    Router -->|Valid| Model["Configured model provider"]
+    Router -->|Missing or invalid| Deny["401 Unauthorized"]
+```
+
 ## Lab 8.1 — Inspect agent configuration
 
 ```bash

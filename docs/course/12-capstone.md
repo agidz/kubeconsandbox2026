@@ -8,6 +8,21 @@ scripts/lab.sh ask mcp-agent alice 'Use your echo tool to echo: hello'
 
 ## Trace the request
 
+### Follow Alice's request across the platform
+
+```mermaid
+flowchart TD
+    Alice["Alice signs in and consents in Keycloak"] -->|Request through Envoy| Agent["kagent resumes the Substrate actor"]
+    Agent -->|Actor JWT through egress| Infer["Agent Router routes inference to vLLM"]
+    Infer -->|vLLM chooses echo| Call["Actor requests echo via delegation proxy"]
+    Call -->|User token and SPIRE client assertion| Exchange["Proxy exchanges tokens with Keycloak"]
+    Exchange -->|Proxy forwards MCP token with user and agent| Auth["Agent Router allowlist and Keycloak AuthZEN"]
+    Auth -->|Allowed call with identity headers| Tool["MCP server executes echo"]
+    Tool -->|Tool result returns to actor| Final["Actor sends the result to vLLM through Agent Router"]
+    Final --> Reply["Answer to Alice"]
+    Auth -.->|Identity and tool telemetry| Evidence["Jaeger traces and Grafana metrics"]
+```
+
 | Stage | What to verify |
 |---|---|
 | Ingress | The browser reaches kind on host port 443 and Envoy presents the wildcard certificate. |

@@ -4,6 +4,17 @@ Gateway API separates the proxy implementation, listener configuration, and serv
 
 Most web routes terminate TLS at the shared `sandbox` Gateway with a wildcard certificate. Harbor and OpenBao serve their own TLS certificates, so Envoy routes their encrypted traffic by SNI. Agent Router adds a separate Gateway for inference and MCP. Inspect `manifests/envoy-gateway/values.yaml` for route ports, backend namespaces, login policies, and timeouts.
 
+## Where TLS terminates
+
+```mermaid
+flowchart TD
+    Client["Client on host port 443"] --> Envoy["Envoy data plane for sandbox Gateway"]
+    Envoy -->|Terminate TLS with wildcard certificate| HTTP["HTTPRoute matches hostname and path"]
+    HTTP --> Web["Web Service such as Grafana"]
+    Envoy -->|Pass encrypted connection through by SNI| TLS["TLSRoute"]
+    TLS --> Service["Harbor or OpenBao terminates TLS"]
+```
+
 ## Lab 4.1 — Trace one route
 
 ```bash

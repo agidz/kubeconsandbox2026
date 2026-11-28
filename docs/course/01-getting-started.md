@@ -2,6 +2,17 @@
 
 Start here before attempting any other lab. Bootstrap provisions the minimum needed to run Argo CD: Kubernetes, a CA, OpenBao, Harbor, Gitea, and Argo itself. The remaining applications deploy from Git. Each script in `scripts/steps/` checks the existing state and verifies the result. You can rerun bootstrap after an interruption.
 
+## From bootstrap to GitOps
+
+```mermaid
+flowchart TD
+    Host["WSL2 and Docker Desktop"] --> Kind["kind Kubernetes cluster"]
+    Kind --> Foundation["Bootstrap sets up the CA, OpenBao, Harbor, and Gitea"]
+    Foundation --> Argo["Bootstrap installs Argo CD and creates the root Application"]
+    Argo --> Reconcile["Argo CD reconciles platform and workloads from Git"]
+    Reconcile --> Verify["make verify checks the running platform"]
+```
+
 ## Prepare the host
 
 The tested provider is `wsl-kind` with WSL2 and Docker Desktop integration. The native Linux and WSL k3s provider scripts are placeholders. Allow about 60 GiB of disk, 24 GiB of RAM for the default local model, or 16 GiB for the stub. Install Bash, curl, Git, jq, OpenSSL, Make, and Python 3 with bcrypt. Bootstrap verifies the published checksums of tools it installs under `bin/`.
