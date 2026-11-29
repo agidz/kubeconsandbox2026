@@ -1,0 +1,3 @@
+{{- if and .Values.pixelAgentsImage (include "kcs.layer" (dict "root" . "n" 3)) }}
+{{ include "kcs.gitapp" (dict "root" . "name" "pixel-agents" "project" "agents" "path" "manifests/pixel-agents" "namespace" "monitoring" "wave" "36" "helm" true "values" (dict "image" .Values.pixelAgentsImage)) }}
+{{- end }}

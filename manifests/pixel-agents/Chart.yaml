@@ -1,0 +1,5 @@
+apiVersion: v2
+name: pixel-agents
+description: Read-only pixel office for sandbox traces
+version: 0.1.1
+appVersion: "1.6.0"

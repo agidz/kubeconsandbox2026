@@ -8,6 +8,7 @@ repoRevision: main
 remoteRepo: false
 chartRegistry: ''
 sandboxCA: ''
+pixelAgentsImage: ''
 
 modelProvider: vllm
 modelName: claude-sonnet-5-5

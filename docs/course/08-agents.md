@@ -65,4 +65,14 @@ kubectl -n agent-router logs deploy/model-stub --tail=3
 
 Read which actor sent the call and which tools were offered. Compare with “add 2 and 3” and “show the environment.” Explain what identity and network access an agent runtime has even if its code misbehaves.
 
+## Lab 8.6 — Watch agent activity in Pixel Agents
+
+This optional lab uses the Pixel Agents viewer. Open `https://pixel-agents.localtest.me/` if your instructor enabled it, or run the viewer locally using the setup guide. Swap in your configured base domain if needed. [Pixel Agents setup](../../experiments/pixel-agents/README.md)
+
+1. Keep the office open alongside [kagent](https://kagent.localtest.me/). Sign into kagent with your sandbox account, open `hello-substrate`, and send “In one sentence, what is gVisor?” Watch **Agent 1** for the model-call animation after the response.
+2. Repeat the “echo hello” request from Lab 8.5. Watch **Agent 2**, which represents `mcp-agent-stub`, for model activity and the delegated `everything__echo` call.
+3. In [Jaeger](https://jaeger.localtest.me/), find the chat trace under `kagent-controller` and the echo trace under `delegation-proxy`. Match the model name on the Agent Router span and the tool name on the delegation span to what appeared in the office. [Trace walkthrough](05-observability.md#lab-52--compare-spans-in-the-same-trace)
+
+The office replays completed spans. A character can look idle while its agent is generating a response. Compare the brief animation with the span duration in Jaeger, then explain which view can tell you how long the model call took.
+
 See [inference gateway selection](../adr/007-agent-router-over-agentgateway.md), [identity material](../adr/010-substrate-ca-pools-job.md), and [egress policy](../adr/013-agent-egress-only-via-agent-router.md).

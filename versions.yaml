@@ -179,5 +179,9 @@ models:
     revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
     license: apache-2.0
     tested: L5 2026-11-15
+experiments:
+  pixel-agents:
+    version: v1.6.0
+    revision: 4dd14d612fd37d89ffbbc977959f572395c4eec8
 pending:
   - bao-cli

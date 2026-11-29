@@ -15,7 +15,7 @@ You'll need basic terminal and Kubernetes Pod familiarity. The labs use kubectl,
 | [5. Observability](05-observability.md) | Read spans and query metrics | 45 min |
 | [6. Identity for people](06-people-identity.md) | Use Keycloak SSO and inspect OAuth claims | 60 min |
 | [7. Workload identity](07-workload-identity.md) | Obtain an SVID and authenticate without a password | 60 min |
-| [8. Agents](08-agents.md) | Inspect gVisor sessions, actor tokens, and egress | 75 min |
+| [8. Agents](08-agents.md) | Inspect gVisor sessions, actor tokens, and egress, with an optional Pixel Agents lab | 75 min |
 | [9. Tools and authorization](09-tools-and-authorization.md) | Compare MCP calls under Keycloak tool policy | 60 min |
 | [10. Delegation](10-delegation.md) | Exchange a consented token and attribute a tool call | 75 min |
 | [11. Local models](11-local-models.md) | Package, serve, and route a model | 60 min |
@@ -38,4 +38,4 @@ The browser reaches services through the shared Envoy Gateway. Agent processes r
 
 ## Teaching notes
 
-Allow about 24 GiB RAM with the default model or 16 GiB using the stub. Budget 20–30 minutes and roughly 10 GB of downloads for an initial build. Use `make verify LAYER=<number>` to confirm a module's prerequisites. The [decision records](../adr/) explain the choices behind the exercises. Have students identify production limitations before reading the capstone list.
+Allow about 24 GiB RAM with the default model or 16 GiB using the stub. Budget 20–30 minutes and roughly 10 GB of downloads for an initial build. Use `make verify LAYER=<number>` to confirm a module's prerequisites. For the optional Pixel Agents exercise, set up the viewer before class or use its localhost mode. [Viewer setup](../../experiments/pixel-agents/README.md) The [decision records](../adr/) explain the choices behind the exercises. Have students identify production limitations before reading the capstone list.

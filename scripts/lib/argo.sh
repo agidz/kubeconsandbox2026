@@ -19,9 +19,10 @@ root_values() {
     --arg baseDomain "$BASE_DOMAIN" --arg modelName "$MODEL_NAME" \
     --arg modelProvider "$MODEL_PROVIDER" --argjson localModel "$model_details" \
     --arg chartRegistry "$HARBOR_HOST/charts" --argjson remoteRepo "$remote" \
+    --arg pixelAgentsImage "${PIXEL_AGENTS_IMAGE:-}" \
     --rawfile sandboxCA "$CA_CRT" \
     '{ $env, $profile, $repoURL, $repoRevision, $baseDomain, $modelName,
-       $modelProvider, $localModel, $chartRegistry, $remoteRepo, $sandboxCA }' |
+       $modelProvider, $localModel, $chartRegistry, $remoteRepo, $sandboxCA } + (if $pixelAgentsImage == "" then {} else {$pixelAgentsImage} end)' |
     yq -P
 }
 

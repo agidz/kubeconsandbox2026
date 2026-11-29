@@ -1,0 +1,11 @@
+{{- $host := printf "pixel-agents.%s" .Values.baseDomain -}}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: pixel-agents
+spec:
+  parentRefs: [{name: sandbox, namespace: envoy-gateway-system, sectionName: https}]
+  hostnames: [{{ $host | quote }}]
+  rules:
+    - backendRefs: [{name: pixel-agents, port: 3100}]
+      timeouts: {request: 0s}

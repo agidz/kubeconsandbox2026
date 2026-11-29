@@ -27,6 +27,8 @@ Open Grafana at `https://grafana.localtest.me` and find **Agents (Substrate + Ag
 
 In Jaeger, search for service `kagent-controller` and open the latest trace. Locate the actor name on an agentgateway span, the runtime span, and the Agent Router chat span with model and token attributes. The Substrate egress gateway rewrites the parent context without exporting its own span, so there can be a missing parent even while the trace ID stays the same.
 
+The optional Pixel Agents exercise in Module 8 uses these completed traces to animate model and tool activity. [Watch agent activity in Pixel Agents](08-agents.md#lab-86--watch-agent-activity-in-pixel-agents)
+
 ## Lab 5.3 — Query the measurements directly
 
 In Prometheus, run these expressions individually.
