@@ -2,7 +2,13 @@
 ARGO_GIT_URL=${REPO_URL:-http://gitea-http.gitea.svc:3000/sandbox/kubeconsandbox.git}
 
 root_values() {
-  local remote=false model_details='{}'
+  local remote=false model_details='{}' pixel_agents_image=''
+  if pixel_agents_enabled; then
+    pixel_agents_image=${PIXEL_AGENTS_IMAGE:-}
+    if [[ -z "$pixel_agents_image" && -s "$STATE_DIR/pixel-agents/bootstrap-image-ref" ]]; then
+      read -r _ pixel_agents_image < "$STATE_DIR/pixel-agents/bootstrap-image-ref"
+    fi
+  fi
   if [[ -n "$REPO_URL" ]]; then remote=true; fi
   if [[ "$MODEL_PROVIDER" == vllm ]]; then
     local_model
@@ -19,7 +25,7 @@ root_values() {
     --arg baseDomain "$BASE_DOMAIN" --arg modelName "$MODEL_NAME" \
     --arg modelProvider "$MODEL_PROVIDER" --argjson localModel "$model_details" \
     --arg chartRegistry "$HARBOR_HOST/charts" --argjson remoteRepo "$remote" \
-    --arg pixelAgentsImage "${PIXEL_AGENTS_IMAGE:-}" \
+    --arg pixelAgentsImage "$pixel_agents_image" \
     --rawfile sandboxCA "$CA_CRT" \
     '{ $env, $profile, $repoURL, $repoRevision, $baseDomain, $modelName,
        $modelProvider, $localModel, $chartRegistry, $remoteRepo, $sandboxCA } + (if $pixelAgentsImage == "" then {} else {$pixelAgentsImage} end)' |

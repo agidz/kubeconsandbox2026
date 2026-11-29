@@ -26,7 +26,7 @@ make tools
 make bootstrap
 ```
 
-Budget 20–30 minutes for a first build. Preflight checks tools, resources, ports, and model sizing. The cluster step creates the node. The CA and OpenBao steps establish trust and credentials. Harbor mirrors charts and stores the local model. Gitea receives the commit and Argo creates the applications. The final steps configure SSO and workload identity and print the service addresses.
+Budget 20–30 minutes for a first build. Preflight checks tools, resources, ports, and model sizing. The cluster step creates the node. The CA and OpenBao steps establish trust and credentials. Harbor mirrors charts and stores the local model. The default profile also builds and publishes the Pixel Agents viewer image before Argo deploys it. Gitea receives the commit and Argo creates the applications. The final steps configure SSO and workload identity and print the service addresses.
 
 On failure, inspect the file named under `.state/logs/`. Fix the cause and resume with `./bootstrap.sh --from <step>`. Use `make steps` to see the step status.
 

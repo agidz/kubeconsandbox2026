@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # STEP: argocd
 # DESCRIPTION: Install Argo CD and hand reconciliation over to the root Application
-# REQUIRES: harbor mirror-charts gitea
+# REQUIRES: harbor mirror-charts pixel-agents gitea
 # PROVIDES: Argo CD in namespace argocd, Application "root" rendering every layer's Applications from Git
 # IDEMPOTENT: yes
 set -euo pipefail
@@ -25,10 +25,20 @@ app_status() {
   kc -n "$NS" get application "$1" -o jsonpath='{.status.sync.status}/{.status.health.status}' 2>/dev/null
 }
 
+root_inputs() {
+  local values
+  values=$(root_values | yq -o=json) || return
+  if pixel_agents_enabled && ! jq -e '.pixelAgentsImage | strings | length > 0' <<<"$values" >/dev/null; then
+    warn 'Pixel Agents image is missing. Run ./bootstrap.sh --only pixel-agents'
+    return 1
+  fi
+  printf '%s\n' "$values"
+}
+
 root_ok() {
   [[ "$(app_status root)" == Synced/Healthy ]] || return 1
   local desired deployed
-  desired=$(root_values | yq -o=json | jq -cS .) || return
+  desired=$(root_inputs | jq -cS .) || return
   deployed=$(kc -n "$NS" get application root -o json | jq -cS '.spec.source.helm.valuesObject') || return
   [[ "$desired" == "$deployed" ]]
 }
@@ -99,7 +109,9 @@ credentials() {
 
 root_app() { # the only rendered object: install inputs live here, not in Git (ADR-009); see lib/argo.sh
   [[ "$DRY_RUN" == 1 ]] && { run kubectl apply "(root Application)"; return 0; }
-  jq -n --arg repo "$GIT_URL" --arg rev "$REPO_REVISION" --arg ns "$NS" --argjson vals "$(root_values | yq -o=json)" '{
+  local values
+  values=$(root_inputs) || return
+  jq -n --arg repo "$GIT_URL" --arg rev "$REPO_REVISION" --arg ns "$NS" --argjson vals "$values" '{
     apiVersion: "argoproj.io/v1alpha1", kind: "Application", metadata: {name: "root", namespace: $ns},
     spec: {project: "default",
       source: {repoURL: $repo, targetRevision: $rev, path: "argocd/root",

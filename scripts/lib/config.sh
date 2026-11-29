@@ -36,6 +36,10 @@ export ENV_DIR="$ROOT/envs/$ENV"
 source "$ENV_DIR/env.sh"
 export VERSIONS_FILE="$ROOT/versions.yaml"
 
+pixel_agents_enabled() {
+  [[ "${PIXEL_AGENTS_ENABLED:-1}" == 1 && "$PROFILE" =~ ^(agents|delegation|full)$ ]]
+}
+
 ver() {
   local path=$1 pin
   have yq || die 'Install the pinned tools with scripts/install-tools.sh to use yq.'

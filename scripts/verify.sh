@@ -33,7 +33,7 @@ argo_apps_healthy() {
 # Every running container image must come from a registry Harbor mirrors (S2 finding: otherwise pulls bypass Harbor).
 images_mirrored() {
   local allowed bad
-  allowed="$(registry_mirrors | awk '{print $1}')"
+  allowed="$(registry_mirrors | awk '{print $1}')"$'\n'"$HARBOR_HOST"
   bad="$(kc get pods -A -o json | jq -r '.items[].spec | (.containers + (.initContainers // []))[].image' | sort -u |
     while read -r img; do
       reg="${img%%/*}"; [[ "$img" == */* && ( "$reg" == *.* || "$reg" == *:* || "$reg" == localhost ) ]] || reg=docker.io
@@ -308,8 +308,16 @@ agent_router_rejects_without_actor_jwt() {
   [[ "$out" == "401 401 "* ]] || { warn "expected 401 401, got: $out"; return 1; }
 }
 
+pixel_agents_healthy() {
+  curl -fsS --max-time 10 --cacert "$CA_CRT" "https://pixel-agents.$BASE_DOMAIN/api/health" |
+    jq -e '.status == "ok"'
+}
+
 verify_l3() {
   log "Layer 3: agents (Agent Router)"
+  if pixel_agents_enabled; then
+    check "Pixel Agents viewer responds over HTTPS" pixel_agents_healthy
+  fi
   check "Agent Router controller running, Gateway agent-router Programmed" bash -c \
     "kubectl --context '$KUBE_CONTEXT' -n agent-router wait gateway/agent-router --for=condition=Programmed --timeout=30s"
   bao_connect >/dev/null 2>&1

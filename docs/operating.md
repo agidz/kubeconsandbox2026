@@ -8,9 +8,9 @@
 
 Set `REPO_URL` to deploy from a reachable remote instead of Gitea. Keep `config.env` and `.state/` out of commits. Change the profile, model, or base domain through configuration and rerun bootstrap so the root Application receives the new inputs.
 
-## Enable the optional Pixel Agents viewer
+## Operate the Pixel Agents viewer
 
-Use the `agents` profile or later. Build and publish the viewer to Harbor, set `PIXEL_AGENTS_IMAGE` to the published digest, and rerun bootstrap from a revision available to Argo. The viewer reads completed spans from Jaeger and serves a read-only office at `https://pixel-agents.<base-domain>`. The office is available to anyone who can reach the gateway. [Viewer setup](../experiments/pixel-agents/README.md) · [Course exercise](course/08-agents.md#lab-86--watch-agent-activity-in-pixel-agents)
+The `pixel-agents` bootstrap step builds and publishes the viewer to Harbor for the `agents` profile and later. Argo deploys the image by digest. The viewer reads completed spans from Jaeger and serves a read-only office at `https://pixel-agents.<base-domain>` to anyone who can reach the gateway. Set `PIXEL_AGENTS_ENABLED=0` and rerun bootstrap to remove the viewer from a running sandbox. [Viewer setup and cleanup](../experiments/pixel-agents/README.md) · [Course exercise](course/08-agents.md#lab-86--watch-agent-activity-in-pixel-agents)
 
 ## Inspect access and policy
 

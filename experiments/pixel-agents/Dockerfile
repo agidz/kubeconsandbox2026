@@ -3,7 +3,10 @@ WORKDIR /src
 COPY . .
 RUN npm ci && npm run asyncapi:generate && npm run check-types \
     && npm run build:extension && npm run build:webview
-RUN npm prune --omit=dev --ignore-scripts
+RUN npm prune --omit=dev --ignore-scripts \
+    && mkdir -p dist/webview/licenses \
+    && cp LICENSE dist/webview/licenses/Pixel-Agents-MIT.txt \
+    && cp FS-Pixel-Sans-Unicode-OFL.txt dist/webview/licenses/
 
 FROM node:24.22.3-alpine
 WORKDIR /app

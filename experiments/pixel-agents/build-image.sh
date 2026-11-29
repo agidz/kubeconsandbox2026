@@ -10,4 +10,5 @@ context=$(mktemp -d "$state/build.XXXXXX")
 trap 'rm -rf -- "$context"' EXIT
 git -C "$state/upstream" ls-files -z | tar -C "$state/upstream" --null -T - -cf - | tar -C "$context" -xf -
 cp "$state/upstream/server/src/sandboxObserver.ts" "$context/server/src/"
+cp "$repo/licenses/FS-Pixel-Sans-Unicode-OFL.txt" "$context/"
 docker build -f "$here/Dockerfile" -t "${1:-pixel-agents:sandbox}" "$context"

@@ -36,6 +36,10 @@ eval "$(scripts/ca-env.sh)"
 
 This sets trust bundle variables for curl, Git, Helm, kubectl, Python, and Node. Use `eval "$(scripts/ca-env.sh --unset)"` to undo it. Bootstrap also prints optional commands for installing the CA on Linux and Windows.
 
+## Watch agent activity
+
+Bootstrap deploys [Pixel Agents](https://pixel-agents.localtest.me/) with the `agents` profile and later. The read-only office replays model and tool activity from Jaeger. Set `PIXEL_AGENTS_ENABLED=0` in `config.env` to skip it. [Course exercise](docs/course/08-agents.md#lab-86--watch-agent-activity-in-pixel-agents)
+
 ## Select an inference provider
 
 Set `MODEL_PROVIDER` in `config.env` and rerun bootstrap. All agents share the kagent `default` ModelConfig and reach inference through Agent Router with a short-lived actor JWT.

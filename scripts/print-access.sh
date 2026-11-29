@@ -30,6 +30,9 @@ row OpenBao "https://openbao.$BASE_DOMAIN" "OIDC role sandbox, CLI operator toke
 row Jaeger "https://jaeger.$BASE_DOMAIN" 'Gateway SSO'
 row Prometheus "https://prometheus.$BASE_DOMAIN" 'Gateway SSO'
 row kagent "https://kagent.$BASE_DOMAIN" 'Gateway SSO with delegation consent'
+if pixel_agents_enabled; then
+  row 'Pixel Agents' "https://pixel-agents.$BASE_DOMAIN" 'Read-only viewer'
+fi
 row 'MCP Inspector' "https://inspector.$BASE_DOMAIN" 'sandbox-admins via gateway SSO, everything preconfigured'
 row 'MCP (Agent Router)' "https://mcp.$BASE_DOMAIN/mcp" 'mcp-inspector OAuth client with PKCE. Bob can call echo and get-sum.'
 row Keycloak "https://keycloak.$BASE_DOMAIN/admin/sandbox/console" 'Realm admin. Master account is in keycloak-initial-admin.'

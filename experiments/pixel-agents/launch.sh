@@ -15,6 +15,9 @@ npm run asyncapi:generate
 npm run check-types
 npm run build:extension
 npm run build:webview
+mkdir -p dist/webview/licenses
+cp LICENSE dist/webview/licenses/Pixel-Agents-MIT.txt
+cp "$repo/licenses/FS-Pixel-Sans-Unicode-OFL.txt" dist/webview/licenses/
 
 export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/config}"
 export HOME="$state/home"

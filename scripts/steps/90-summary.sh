@@ -37,6 +37,9 @@ apply() {
     for host in argocd git harbor openbao grafana jaeger prometheus keycloak kagent; do
       printf '  https://%s.%s\n' "$host" "$BASE_DOMAIN"
     done
+    if pixel_agents_enabled; then
+      printf '  https://pixel-agents.%s\n' "$BASE_DOMAIN"
+    fi
   fi
 
   if [[ ! -s "$CA_CRT" ]]; then return 0; fi

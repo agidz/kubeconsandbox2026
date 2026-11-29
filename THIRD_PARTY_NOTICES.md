@@ -10,3 +10,7 @@ The files listed below are distributed under the [Apache License 2.0](licenses/A
 | Agent Substrate | [v1.0.0 PostgreSQL setup](https://github.com/agent-substrate/substrate/blob/v1.0.0/pkg/postgressetup/setup.sql) · [Upstream license](https://github.com/agent-substrate/substrate/blob/v1.0.0/LICENSE) | [20-substrate.sql](manifests/substrate-bootstrap/sql/20-substrate.sql) adapts the role and schema setup to CloudNativePG post-init and certificate-only login. |
 
 Deployment dependencies fetched separately, including images, charts, tools, and model weights, are distributed by their respective upstream projects under their own terms.
+
+## Optional Pixel Agents viewer
+
+The viewer build fetches [Pixel Agents v1.6.0](https://github.com/pixel-agents-hq/pixel-agents/tree/v1.6.0) and adds the sandbox trace observer. The build serves the [upstream MIT notice](https://github.com/pixel-agents-hq/pixel-agents/blob/v1.6.0/LICENSE) at `/licenses/Pixel-Agents-MIT.txt`. Its bundled FS Pixel Sans Unicode Regular font by NZWStudios2024 is distributed under the SIL Open Font License 1.1. The build serves the full notice at `/licenses/FS-Pixel-Sans-Unicode-OFL.txt`. [Font source and license](https://fontstruct.com/fontstructions/download/2606508) · [Bundled OFL notice](licenses/FS-Pixel-Sans-Unicode-OFL.txt)

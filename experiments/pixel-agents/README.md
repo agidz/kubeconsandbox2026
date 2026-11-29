@@ -2,16 +2,17 @@
 
 ## Run in the sandbox
 
-With the `agents` profile or later, build and publish the image to the running sandbox's Harbor registry.
+Run `make bootstrap` from a revision available to Argo. With the `agents` profile or later, bootstrap builds Pixel Agents, publishes the image to Harbor, and passes its digest to the root Application. Open `https://pixel-agents.<base-domain>` when the Application is healthy. Anyone who can reach the gateway can watch the office.
 
-```bash
-experiments/pixel-agents/build-image.sh
-experiments/pixel-agents/publish-image.sh
-```
-
-Set `PIXEL_AGENTS_IMAGE` in `config.env` to the image reference printed by the publish command. Publish the repository revision to the Git source used by Argo, then rerun bootstrap to pass the image reference to the root Application. Argo deploys the viewer at `https://pixel-agents.<base-domain>`. Anyone who can reach the gateway can watch the office.
+To supply an existing Harbor image, set `PIXEL_AGENTS_IMAGE` to its digest reference. The bootstrap image step then skips the build and publish.
 
 Envoy terminates TLS and forwards the WebSocket connection. The pod talks directly to Jaeger's internal Service and does not mount a Kubernetes API token. The Harbor project allows anonymous pulls of the viewer image.
+
+## Disable or tear down
+
+For a viewer enabled through the root Application, set `PIXEL_AGENTS_ENABLED=0` and rerun bootstrap from the revision containing this chart. Argo removes the viewer Application and its Deployment, Service, HTTPRoute, and NetworkPolicy. The Harbor image remains available for re-enabling the viewer. A standalone preview Application is managed separately.
+
+`make teardown` removes the kind cluster, including the in-cluster viewer and Harbor. It retains local viewer build files under `.state/pixel-agents/`. Stop a localhost viewer with Ctrl+C in its launcher terminal. The existing full-state teardown, `scripts/teardown.sh --all`, removes those build files along with the rest of `.state/`. Docker images built on the host remain in Docker's image store.
 
 ## Run on localhost
 
